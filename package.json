@@ -1,0 +1,27 @@
+{
+  "name": "windows-tvbox",
+  "version": "1.2.1",
+  "description": "飞窗 TVBox Windows 客户端",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "npm run build && node tests/fullscreen.cjs",
+    "build": "esbuild app/renderer.mjs --bundle --minify --outfile=app/bundle.js",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/package.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "hls.js": "^1.7.5",
+    "json5": "^2.2.3",
+    "lucide": "^1.96.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "resedit": "^3.1.1"
+  }
+}
