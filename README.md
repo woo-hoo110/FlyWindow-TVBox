@@ -16,6 +16,7 @@ Windows 桌面影视播放器。导入 TVBox 订阅后，可以从海报墙浏�
 | --- | --- |
 | `FlyWindow-TVBox-版本号-Setup-x64.exe` | 双击安装，在桌面或开始菜单打开「飞窗 TVBox」。升级前先退出旧版。 |
 | `FlyWindow-TVBox-x64.zip` | 完整解压后运行 `FlyWindow-TVBox.exe`，保留同目录的运行库和 `resources` 文件夹。 |
+| `SHA256SUMS.txt` | 包含 EXE 和 ZIP 的 SHA-256 校验值。可在 PowerShell 运行 `Get-FileHash 文件名` 后核对。 |
 
 两个版本都包含运行环境。安装版默认装到当前用户的 `%LOCALAPPDATA%\Programs\FlyWindow-TVBox` 目录，可从 Windows「设置 → 应用」卸载。
 
@@ -97,7 +98,18 @@ npm.cmd run package
 pwsh -File .\scripts\installer.ps1
 ```
 
-打包新版本时，同步更新 `package.json`、`package-lock.json` 与 `scripts/installer.nsi` 的版本号。
+打包新版本时，用 `npm.cmd version patch --no-git-tag-version` 更新版本号。安装脚本会核对客户端版本并在 `dist\` 生成 `SHA256SUMS.txt`。
+
+### GitHub Packages
+
+Windows 开发者也可通过 GitHub 的 npm 注册表安装 `@woo-hoo110/flywindow-tvbox`。先为当前用户配置 [GitHub Packages 的 npm 身份验证](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)，再在 PowerShell 执行以下命令。首次启动需要下载 Electron。
+
+```powershell
+npm.cmd install --global @woo-hoo110/flywindow-tvbox --@woo-hoo110:registry=https://npm.pkg.github.com
+flywindow-tvbox.cmd
+```
+
+`npm.cmd run package` 同时生成 `dist/github-package`，可在该目录执行 `npm.cmd pack` 生成本地安装包。
 
 ## 致谢
 

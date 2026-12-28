@@ -8,12 +8,12 @@ SetCompressor zlib
 !define EXE "FlyWindow-TVBox.exe"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\FlyWindow-TVBox"
 Name "${APP}"
-OutFile "..\dist\FlyWindow-TVBox-1.2.1-Setup-x64.exe"
+OutFile "..\dist\FlyWindow-TVBox-${VERSION}-Setup-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\FlyWindow-TVBox"
-VIProductVersion "1.2.1.0"
+VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APP}"
 VIAddVersionKey "FileDescription" "${APP} 安装程序"
-VIAddVersionKey "FileVersion" "1.2.1"
+VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "FlyWindow TVBox"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -30,7 +30,7 @@ Section
   CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${EXE}"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${EXE}"
   WriteRegStr HKCU "${KEY}" "DisplayName" "${APP}"
-  WriteRegStr HKCU "${KEY}" "DisplayVersion" "1.2.1"
+  WriteRegStr HKCU "${KEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\${EXE}"
   WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

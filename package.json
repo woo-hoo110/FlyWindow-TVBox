@@ -1,7 +1,11 @@
 {
   "name": "windows-tvbox",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "飞窗 TVBox Windows 客户端",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woo-hoo110/FlyWindow-TVBox.git"
+  },
   "main": "main.cjs",
   "scripts": {
     "test": "npm run build && node tests/fullscreen.cjs",
